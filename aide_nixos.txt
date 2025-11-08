@@ -1,0 +1,33 @@
+# Connaitre la version de NixOs
+sudo nix-channel --list
+________________________________________________________________________________
+# Mise à niveau de NixOs
+sudo nix-channel --add https://channels.nixos.org/nixos-25.05 nixos
+________________________________________________________________________________
+# mettre à jour:
+sudo nixos-rebuild switch --upgrade
+sudo reboot
+________________________________________________________________________________
+#pour copier les commandes de vim vers tmux:
+ouvrir un terminal et taper tmux
+ouvrir avec vim le fichier aide_nixos.txt
+copier la commande voulue avec: "+yy
+Ctrl+b puis % pour ouvrir un  nouveau volet tmux
+coller la commande: Ctrl+Shift+V
+
+________________________________________________________________________________
+# Pour lister les générations
+sudo nixos-rebuild list-generations
+________________________________________________________________________________
+# Supprimer manuellement une ou plusieurs générations
+sudo nix-env -p /nix/var/nix/profiles/system --delete-generations ID ID ID
+
+# Il faudra penser à valider la suppression des données
+sudo nix-collect-garbage
+
+# refaire un 
+sudo nixo-rebuild switch
+________________________________________________________________________________
+#Ajouter un programme dans home.nix
+sudo vim /etc/nixos/home.nix
+________________________________________________________________________________

@@ -1,0 +1,135 @@
+#Les modes de Vim:
+Mode insertion => i
+Mode visuel => v
+Mode normal ou commande(:) => Echap
+------------------------------------------------------------------
+:e => pour recharger un fichier modifié
+#Déplacement
+h => vers la gauche
+j => vers le bas
+k => vers le haut
+l => vers le droite
+$ => sur le dernier caractère de la ligne
+^^ => sur le premier caractère de la ligne
+0 => au début de la ligne
+:6 [Entrée]=> se déplacer à la ligne 6
+7G => se déplacer à la ligne 7
+gg => se déplacer à la première ligne
+G => Se déplacer à la dernière ligne
+Ctrl + Fin => déplace le curseur à la fin du fichier.
+w => déplacement mot à mot
+6w => déplacement de 5 mots
+Shift M => mettre le curseur au milieu de la fenêtre
+Ctrl ww => # pour passer d'une fenêtre à l'autre si 2 buffers affichés
+-------------------------------------------------------------------
+# pour Rechercher et remplacer un texte:
+/mot recherche => n trouver le prochain mot recherché, N le mot précédent recherché
+:s/motRecherché/NouveauMot => sur la ligne du curseur
+:%s/MotRecherché/NouveauMot/gc
+	/g => pour remplacer tous les MotRecherché
+	c => demande pour chaque mot trouvé
+Pour supprimer /:
+:%s/\ //g ou :%s#/# #g et :%s#/##g pour supprimer aussi les espace laissé libre par /
+d/" => # pour supprimer tout depuis le curseur jusqu'au prochain "
+d0f" => pour supprimer depuis le début de la ligne jusqu'au "
+
+#Si on veut remplacer /MotRecherché/ faire la recherche
+:%s@/MotRecherché/@
+Ctrl + a => incrémente le prochain nombre
+Ctrl + x => décrémente le prochain nombre
+vim -c "argdo %s/ancien_mot/nouveau_mot/g | update" -c "qa" *.txt => modifie un mot par un autre dans plusieurs fichiers .txt sans les ouvrir
+#Pour remplacer le mot sous le curseur (première lettre):
+cwNouveauMot
+#Supprimer jusqu'à et incluant B:
+dfB
+#Supprimer jusqu'avant B:
+dtB
+#Supprimer et entrer en insertion jusqu'à et incluant B:
+cfB
+#Supprimer et entrer en insertion jusqu'avant B:
+ctB
+#Copier (yank) jusqu'à et incluant B:
+yfB
+#Copier (yank) jusqu'avant B:
+ytB
+#Supprimer tout le texte sauf ce qu'il y a entre "  "
+:%s/".*"\zs.*//
+#Supprimer tout le texte sauf ce qu'il y a entre "  " et supprimer les "  "
+:%s/".*"\zs.*// | %s/"//g
+-------------------------------------------------------------------
+#Pour ouvrir plusieurs fichiers dans des onglets:
+Dans le terminal:
+vim CheminFichier1 CheminFichier2 -p
+dans Vim:
+:vsp CheminFichier ou :vsplit CheminFichier
+-------------------------------------------------------------------
+#Pour ouvrir plusieurs fichiers dans des buffers
+Dans le terminal:
+vim CheminFichier1 CheminFichier2
+Ouvrir 2 fichiers dans des fenêtres cote à cote: vim -O Fich1 Fich2
+Dans vim:
+:edit <chemmin du fichier>
+:e fichier => dans vim ouvre un autre fichier du même dossier
+#Pour ouvrir plusieurs fichiers dans une même fenêtre:
+:ls => pour voir le numéro du buffer
+:b2 => pour ouvir le buffer 2 dans la fenêtre active
+:sb2 => pour ouvrir le buffer 2 dans une vue horizontal
+:vert sb2 => pour ouvrir le buffer 2 dans une vue verticale
+:vsp => ouvre une fenêtre verticale avec le même fichier
+pour ce déplacer d'un buffer à l'autre:Ctrl w w
+Pour permuter 2 split verticaux: Ctrl w x 
+Mettre un buffer en arrière plan sans enregistrement => :set hidden
+#pour organiser les buffers dans la fenêtre:
+Ctrl w x => pour échanger de place les buffer
+Ctrl w H => déplace le buffer actif à gauche
+Ctrl w J => déplace le buffer actif en bas
+Ctrl w K => déplace le buffer actif en haut
+Ctrl w L => déplace le buffer actif à droite
+Ctrl w q => quitte le buffer actif 
+Ctrl z => met vim en arrière plan et retroune dans le terminal
+fg => pour retrourner dans vim
+-------------------------------------------------------------------
+gt => #Pour se déplacer d'un onglet à l'autre
+Ctrl Z => Pour mettre vim en arrière plan
+fg => Pour revenir dans vim
+-------------------------------------------------------------------
+#Si on a plusieurs buffers et que l'on veut rechercher et remplacer un mot:
+:bufdo! %s/MotRecherché/NouveauMot/gc
+#Si on a plusieurs onglets et que l'on veut rechercher et remplacer un mot:
+:tabdo %s/MotRecherché/NouveauMot/gc
+------------------------------------------------------------------
+#Copier - couper - coller
+yy => copie une ligne
+5y => copie 5 lignes
+dd => coupe ou supprime une ligne
+d6 => coupe ou supprime 6 lignes
+dw => coupe ou supprime un mot
+:g/texte/d => supprime toutes les lignes avec le mot texte
+p => colle
+v => pour sélectionner un bloc en mode visuel avec la souris
+Ctrl v => pour sélectionner un bloc en mode visuel avec la souris
+u => annuler
+. => refaire 
+:w => enregistrer
+:q => quitter
+:wq => quitter en enregistrant
+:q! => quitter sans enregistrer
+:wall => enregistrer tous les buffers ou onglet.
+x => supprime la lettre sous le curseur
+i => insertion de texte sous le curseur
+a => insertion texte après le curseur
+Shift A => insertion de texte à la fin de la ligne
+Shift I => insertion de texte au début de la ligne
+o => insertion d'une ligne en dessous
+O => insertion d'une ligne au dessus 
+r => caractère => remplace le caractère sous le curseur
+c => modifier une lettre
+cw => modifier un mot => efface l'ancien mot
+gUi" => met en Majuscule tout ce qu'il y a entre les guillemets
+ci" => Supprime tout ce qu'il y a entre les guillemets et ce met en mode INSERT
+da" => Supprime tout ce qu'il y a entre les guillement
+:1,12d => Supprime les lignes de 1 à 12
+#MACRO
+qn => enregistrer la macro sous la lettre n => q pour arréter l'enregistrement
+@n ou @@ => lance 1 fois la macro n ou la dernière macro ( @@ )
+15@n => lance 15 fois la macro n
